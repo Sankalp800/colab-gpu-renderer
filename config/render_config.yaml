@@ -1,0 +1,60 @@
+# Default rendering configuration for colab-gpu-renderer.
+# Override any field from the CLI or via a custom YAML file.
+
+video:
+  # Output resolution (width x height). Common presets:
+  #   1920x1080 (1080p landscape)
+  #   1080x1920 (1080p vertical / Reels / Shorts)
+  #   3840x2160 (4K UHD)
+  width: 1920
+  height: 1080
+  fps: 30
+  # Target video bitrate (e.g. "8M", "12M", "20M", "5000k")
+  bitrate: "8M"
+  maxrate: "12M"
+  bufsize: "16M"
+  # Output container format: mp4, mov, mkv
+  output_format: "mp4"
+  # Pixel format for broad player compatibility
+  pixel_format: "yuv420p"
+  # Scaling mode when source aspect ratio differs: "pad", "crop", or "stretch"
+  scale_mode: "pad"
+  # Background color used for padding (hex or FFmpeg color name)
+  pad_color: "black"
+  # Optional fade in/out durations in seconds (0 to disable)
+  fade_in_sec: 0.0
+  fade_out_sec: 0.0
+
+audio:
+  codec: "aac"
+  bitrate: "192k"
+  sample_rate: 48000
+  channels: 2
+
+encoding:
+  # "auto" tries NVENC GPU encoding first, then falls back to CPU libx264.
+  # Set to "gpu" to require NVENC (fails if unavailable) or "cpu" to force CPU.
+  mode: "auto"
+  # Preferred codec family: "h264" or "hevc" (h265)
+  codec_family: "h264"
+  # NVENC preset: p1 (fastest) .. p7 (highest quality)
+  nvenc_preset: "p4"
+  # CPU libx264 / libx265 preset: ultrafast, superfast, veryfast, faster, fast, medium, slow
+  cpu_preset: "medium"
+  # Constant quality (used when rate_control is "cq")
+  rate_control: "vbr"  # "vbr" or "cq"
+  cq: 23
+  # Movflags for web/streaming playback (MP4/MOV)
+  faststart: true
+  # Overwrite existing output file without prompting
+  overwrite: true
+
+paths:
+  input_dir: "input"
+  output_dir: "output"
+  logs_dir: "logs"
+  default_output_name: "rendered_output"
+
+logging:
+  level: "INFO"
+  log_to_file: true
